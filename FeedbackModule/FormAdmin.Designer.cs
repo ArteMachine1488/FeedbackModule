@@ -31,6 +31,8 @@
             lstReviews = new ListBox();
             cmbCategoryFilter = new ComboBox();
             lblAvg = new Label();
+            cmbRatingFilter = new ComboBox();
+            btnCritical = new Button();
             SuspendLayout();
             // 
             // lstReviews
@@ -55,17 +57,39 @@
             // lblAvg
             // 
             lblAvg.AutoSize = true;
-            lblAvg.Location = new Point(30, 320);
+            lblAvg.Location = new Point(30, 372);
             lblAvg.Name = "lblAvg";
             lblAvg.Size = new Size(113, 15);
             lblAvg.TabIndex = 2;
             lblAvg.Text = "Средняя оценка: —";
+            // 
+            // cmbRatingFilter
+            // 
+            cmbRatingFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbRatingFilter.FormattingEnabled = true;
+            cmbRatingFilter.Location = new Point(30, 300);
+            cmbRatingFilter.Name = "cmbRatingFilter";
+            cmbRatingFilter.Size = new Size(121, 23);
+            cmbRatingFilter.TabIndex = 3;
+            cmbRatingFilter.SelectedIndexChanged += cmbRatingFilter_SelectedIndexChanged;
+            // 
+            // btnCritical
+            // 
+            btnCritical.Location = new Point(30, 337);
+            btnCritical.Name = "btnCritical";
+            btnCritical.Size = new Size(88, 23);
+            btnCritical.TabIndex = 4;
+            btnCritical.Text = "Критичные";
+            btnCritical.UseVisualStyleBackColor = true;
+            btnCritical.Click += btnCritical_Click;
             // 
             // FormAdmin
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnCritical);
+            Controls.Add(cmbRatingFilter);
             Controls.Add(lblAvg);
             Controls.Add(cmbCategoryFilter);
             Controls.Add(lstReviews);
@@ -81,5 +105,7 @@
         private ListBox lstReviews;
         private ComboBox cmbCategoryFilter;
         private Label lblAvg;
+        private ComboBox cmbRatingFilter;
+        private Button btnCritical;
     }
 }
