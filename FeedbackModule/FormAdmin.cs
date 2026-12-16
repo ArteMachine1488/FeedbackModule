@@ -98,5 +98,14 @@ namespace FeedbackModule
 
             lblAvg.Text = "Показаны только критичные (1-2)";
         }
+
+        private void btnShowAll_Click(object sender, EventArgs e)
+        {
+            // сброс фильтров и возврат к полному списку
+            cmbCategoryFilter.SelectedIndex = 0;
+            cmbRatingFilter.SelectedIndex = 0;
+
+            ShowReviews();
+        }
     }
 }

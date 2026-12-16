@@ -33,6 +33,7 @@
             lblAvg = new Label();
             cmbRatingFilter = new ComboBox();
             btnCritical = new Button();
+            btnShowAll = new Button();
             SuspendLayout();
             // 
             // lstReviews
@@ -83,11 +84,22 @@
             btnCritical.UseVisualStyleBackColor = true;
             btnCritical.Click += btnCritical_Click;
             // 
+            // btnShowAll
+            // 
+            btnShowAll.Location = new Point(155, 337);
+            btnShowAll.Name = "btnShowAll";
+            btnShowAll.Size = new Size(88, 23);
+            btnShowAll.TabIndex = 5;
+            btnShowAll.Text = "Показать всё";
+            btnShowAll.UseVisualStyleBackColor = true;
+            btnShowAll.Click += btnShowAll_Click;
+            // 
             // FormAdmin
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnShowAll);
             Controls.Add(btnCritical);
             Controls.Add(cmbRatingFilter);
             Controls.Add(lblAvg);
@@ -107,5 +119,6 @@
         private Label lblAvg;
         private ComboBox cmbRatingFilter;
         private Button btnCritical;
+        private Button btnShowAll;
     }
 }

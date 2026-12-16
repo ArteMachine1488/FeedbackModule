@@ -17,6 +17,7 @@ namespace FeedbackModule
 
             // имя пришло с формы входа
             txtAuthor.Text = userName;
+            txtAuthor.ReadOnly = true;
 
             // грузим то, что уже есть
             Reviews = Storage.LoadAll();
@@ -24,9 +25,26 @@ namespace FeedbackModule
 
         private void btnSend_Click(object sender, EventArgs e)
         {
-            if (txtReview.Text == "")
+            if (string.IsNullOrWhiteSpace(txtReview.Text))
             {
                 MessageBox.Show("Введите текст отзыва");
+                return;
+            }
+
+            // имя не должно быть из одних цифр
+            bool onlyDigits = true;
+            foreach (char c in txtAuthor.Text)
+            {
+                if (!char.IsDigit(c))
+                {
+                    onlyDigits = false;
+                    break;
+                }
+            }
+
+            if (onlyDigits && txtAuthor.Text != "")
+            {
+                MessageBox.Show("Имя не может состоять только из цифр");
                 return;
             }
 

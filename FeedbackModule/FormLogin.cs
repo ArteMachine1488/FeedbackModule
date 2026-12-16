@@ -31,7 +31,7 @@ namespace FeedbackModule
 
         private void btnEnter_Click(object sender, EventArgs e)
         {
-            if (txtLogin.Text == "")
+            if (string.IsNullOrWhiteSpace(txtLogin.Text))
             {
                 MessageBox.Show("Введите логин");
                 return;
@@ -39,7 +39,7 @@ namespace FeedbackModule
 
             if (txtLogin.Text.ToLower() == "admin")
             {
-                if (txtPassword.Text == "")
+                if (string.IsNullOrWhiteSpace(txtPassword.Text))
                 {
                     MessageBox.Show("Введите пароль");
                     return;
